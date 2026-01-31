@@ -1,0 +1,107 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# CatBoost model files
+*.cbm
+
+# Temporary files
+*.tmp
+
+# Logs
+*.log
+
+# ===============================
+# OS / Editor junk
+# ===============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# ===============================
+# Logs
+# ===============================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===============================
+# Environment variables
+# ===============================
+.env
+.env.*
+!.env.example
+
+# ===============================
+# Dependencies
+# ===============================
+node_modules/
+vendor/
+venv/
+.envrc
+
+# ===============================
+# Build / dist
+# ===============================
+dist/
+build/
+out/
+target/
+coverage/
+
+# ===============================
+# Caches
+# ===============================
+.cache/
+.parcel-cache/
+.pytest_cache/
+.mypy_cache/
+__pycache__/
+*.pyc
+
+# ===============================
+# Archives
+# ===============================
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# ===============================
+# Large / binary files
+# ===============================
+*.exe
+*.dll
+*.so
+*.dylib
+*.iso
+*.img
+*.bin
+
+# ===============================
+# Temporary files
+# ===============================
+*.bak
+*.old
+*.orig
+*.tmp
+*~
+*.csv
+*.zip
+*.h5
+*.pt
+*.pkl
+data/
+datasets/

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Prediction Results</h1>
+        
+        <div class="result-card">
+            <div class="main-prediction">
+                <h2>Predicted Exam Score</h2>
+                <div class="score-display">{{ result.predicted_score }}</div>
+                <p class="score-label">out of 100</p>
+            </div>
+            
+            <div class="model-predictions">
+                <h3>Individual Model Predictions</h3>
+                <div class="model-grid">
+                    <div class="model-card">
+                        <h4>🐱 CatBoost</h4>
+                        <p class="model-score">{{ result.catboost_score }}</p>
+                    </div>
+                    <div class="model-card">
+                        <h4>🌲 Random Forest</h4>
+                        <p class="model-score">{{ result.random_forest_score }}</p>
+                    </div>
+                    <div class="model-card">
+                        <h4>🧠 Neural Network</h4>
+                        <p class="model-score">{{ result.neural_network_score }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="top-features">
+                <h3>🎯 Most Influential Factors</h3>
+                <ul>
+                    {% for feature, importance in result.top_features %}
+                    <li>
+                        <strong>{{ feature }}</strong>: 
+                        <span class="importance">{{ "%.1f"|format(importance * 100) }}%</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="student-summary">
+                <h3>📝 Student Profile</h3>
+                <div class="summary-grid">
+                    <div><strong>Study Hours:</strong> {{ result.student_data.study_hours }} hrs/day</div>
+                    <div><strong>Attendance:</strong> {{ result.student_data.class_attendance }}%</div>
+                    <div><strong>Sleep Quality:</strong> {{ result.student_data.sleep_quality }}</div>
+                    <div><strong>Study Method:</strong> {{ result.student_data.study_method }}</div>
+                </div>
+            </div>
+        </div>
+        
+        <a href="/" class="back-btn">← Make Another Prediction</a>
+    </div>
+</body>
+</html>
