@@ -3,31 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Performance Predictor</title>
+    <title>Student Performance Predictor | AI Insights</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <div class="container">
-        <h1>📚 Student Exam Performance Predictor</h1>
-        <p class="subtitle">Predict exam scores using Machine Learning & Deep Learning</p>
+        <header>
+            <h1>📚 Student Performance Predictor</h1>
+            <p class="subtitle">Harness the power of ensemble machine learning to forecast academic success and gain actionable insights.</p>
+        </header>
         
         {% if error %}
         <div class="error">
-            ⚠️ Error: {{ error }}
+            <span class="icon">⚠️</span> {{ error }}
         </div>
         {% endif %}
         
-        <form method="POST" action="/predict">
+        <form method="POST" action="/predict" class="prediction-form">
             <div class="form-grid">
                 <!-- Demographics -->
                 <div class="form-group">
-                    <label>Age</label>
-                    <input type="number" name="age" min="17" max="24" required value="20">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="17" max="24" required value="20" placeholder="e.g., 20">
                 </div>
                 
                 <div class="form-group">
-                    <label>Gender</label>
-                    <select name="gender" required>
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
                         <option value="male">Male</option>
                         <option value="female">Female</option>
                         <option value="other">Other</option>
@@ -35,8 +37,8 @@
                 </div>
                 
                 <div class="form-group">
-                    <label>Course</label>
-                    <select name="course" required>
+                    <label for="course">Course of Study</label>
+                    <select id="course" name="course" required>
                         <option value="b.tech">B.Tech</option>
                         <option value="b.sc">B.Sc</option>
                         <option value="b.com">B.Com</option>
@@ -49,18 +51,18 @@
                 
                 <!-- Study Habits -->
                 <div class="form-group">
-                    <label>Study Hours (per day)</label>
-                    <input type="number" name="study_hours" step="0.1" min="0" max="10" required value="5">
+                    <label for="study_hours">Study Hours (per day)</label>
+                    <input type="number" id="study_hours" name="study_hours" step="0.1" min="0" max="10" required value="5">
                 </div>
                 
                 <div class="form-group">
-                    <label>Class Attendance (%)</label>
-                    <input type="number" name="class_attendance" min="0" max="100" required value="80">
+                    <label for="class_attendance">Class Attendance (%)</label>
+                    <input type="number" id="class_attendance" name="class_attendance" min="0" max="100" required value="80">
                 </div>
                 
                 <div class="form-group">
-                    <label>Study Method</label>
-                    <select name="study_method" required>
+                    <label for="study_method">Primary Study Method</label>
+                    <select id="study_method" name="study_method" required>
                         <option value="self-study">Self-study</option>
                         <option value="group study">Group Study</option>
                         <option value="online videos">Online Videos</option>
@@ -71,53 +73,57 @@
                 
                 <!-- Sleep & Health -->
                 <div class="form-group">
-                    <label>Sleep Hours (per night)</label>
-                    <input type="number" name="sleep_hours" step="0.1" min="4" max="10" required value="7">
+                    <label for="sleep_hours">Sleep Hours (per night)</label>
+                    <input type="number" id="sleep_hours" name="sleep_hours" step="0.1" min="4" max="10" required value="7">
                 </div>
                 
                 <div class="form-group">
-                    <label>Sleep Quality</label>
-                    <select name="sleep_quality" required>
+                    <label for="sleep_quality">Sleep Quality</label>
+                    <select id="sleep_quality" name="sleep_quality" required>
                         <option value="poor">Poor</option>
                         <option value="average">Average</option>
-                        <option value="good">Good</option>
+                        <option value="good" selected>Good</option>
                     </select>
                 </div>
                 
                 <!-- Infrastructure -->
                 <div class="form-group">
-                    <label>Internet Access</label>
-                    <select name="internet_access" required>
+                    <label for="internet_access">Internet Access</label>
+                    <select id="internet_access" name="internet_access" required>
                         <option value="yes">Yes</option>
                         <option value="no">No</option>
                     </select>
                 </div>
                 
                 <div class="form-group">
-                    <label>Facility Rating</label>
-                    <select name="facility_rating" required>
+                    <label for="facility_rating">Learning Facility Rating</label>
+                    <select id="facility_rating" name="facility_rating" required>
                         <option value="low">Low</option>
-                        <option value="medium">Medium</option>
+                        <option value="medium" selected>Medium</option>
                         <option value="high">High</option>
                     </select>
                 </div>
                 
                 <div class="form-group">
-                    <label>Exam Difficulty</label>
-                    <select name="exam_difficulty" required>
+                    <label for="exam_difficulty">Perceived Exam Difficulty</label>
+                    <select id="exam_difficulty" name="exam_difficulty" required>
                         <option value="easy">Easy</option>
-                        <option value="moderate">Moderate</option>
+                        <option value="moderate" selected>Moderate</option>
                         <option value="hard">Hard</option>
                     </select>
                 </div>
             </div>
             
-            <button type="submit" class="predict-btn">🎯 Predict Score</button>
+            <button type="submit" class="predict-btn">
+                <span>🎯 Generate AI Prediction</span>
+            </button>
         </form>
         
         <footer>
-            <p>Powered by CatBoost, Random Forest & Neural Networks</p>
+            <p>Driven by an Ensemble of CatBoost, Random Forest & Deep Neural Networks</p>
         </footer>
     </div>
 </body>
+</html>
+>
 </html>

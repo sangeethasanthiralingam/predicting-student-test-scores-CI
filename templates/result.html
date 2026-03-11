@@ -3,62 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prediction Result</title>
+    <title>Prediction Insights | Student Performance</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <h1>📊 Prediction Results</h1>
+    <div class="container result-page">
+        <header>
+            <h1>📊 Prediction Insights</h1>
+            <p class="subtitle">Detailed analysis of predicted academic performance based on the provided student profile.</p>
+        </header>
         
         <div class="result-card">
-            <div class="main-prediction">
-                <h2>Predicted Exam Score</h2>
-                <div class="score-display">{{ result.predicted_score }}</div>
-                <p class="score-label">out of 100</p>
-            </div>
-            
-            <div class="model-predictions">
-                <h3>Individual Model Predictions</h3>
-                <div class="model-grid">
-                    <div class="model-card">
-                        <h4>🐱 CatBoost</h4>
-                        <p class="model-score">{{ result.catboost_score }}</p>
+            <div class="landscape-row">
+                <!-- Left Column: Primary Predictions -->
+                <div class="left-col">
+                    <div class="main-prediction">
+                        <h2>Predicted Final Score</h2>
+                        <div class="score-display">{{ result.predicted_score }}</div>
+                        <div class="score-meta">
+                            <span class="badge">Scale: 0-100</span>
+                            <span class="confidence">High Confidence Ensemble</span>
+                        </div>
                     </div>
-                    <div class="model-card">
-                        <h4>🌲 Random Forest</h4>
-                        <p class="model-score">{{ result.random_forest_score }}</p>
-                    </div>
-                    <div class="model-card">
-                        <h4>🧠 Neural Network</h4>
-                        <p class="model-score">{{ result.neural_network_score }}</p>
+                    
+                    <div class="model-predictions">
+                        <div class="section-title">
+                            <h3>🤖 Model Breakdown</h3>
+                        </div>
+                        <div class="model-grid">
+                            <div class="model-card">
+                                <h4>🐱 CatBoost</h4>
+                                <p class="model-score">{{ result.catboost_score }}</p>
+                            </div>
+                            <div class="model-card">
+                                <h4>🌲 RF</h4>
+                                <p class="model-score">{{ result.random_forest_score }}</p>
+                            </div>
+                            <div class="model-card">
+                                <h4>🧠 Neural</h4>
+                                <p class="model-score">{{ result.neural_network_score }}</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="top-features">
-                <h3>🎯 Most Influential Factors</h3>
-                <ul>
-                    {% for feature, importance in result.top_features %}
-                    <li>
-                        <strong>{{ feature }}</strong>: 
-                        <span class="importance">{{ "%.1f"|format(importance * 100) }}%</span>
-                    </li>
-                    {% endfor %}
-                </ul>
-            </div>
-            
-            <div class="student-summary">
-                <h3>📝 Student Profile</h3>
-                <div class="summary-grid">
-                    <div><strong>Study Hours:</strong> {{ result.student_data.study_hours }} hrs/day</div>
-                    <div><strong>Attendance:</strong> {{ result.student_data.class_attendance }}%</div>
-                    <div><strong>Sleep Quality:</strong> {{ result.student_data.sleep_quality }}</div>
-                    <div><strong>Study Method:</strong> {{ result.student_data.study_method }}</div>
+
+                <!-- Right Column: Context & Drivers -->
+                <div class="right-col">
+                    <div class="top-features">
+                        <h3>🎯 Key Success Drivers</h3>
+                        <ul>
+                            {% for feature, importance in result.top_features %}
+                            <li>
+                                <span class="feature-name">{{ feature|replace('_', ' ')|title }}</span>
+                                <div class="importance-wrapper">
+                                    <span class="importance">{{ "%.1f"|format(importance * 100) }}%</span>
+                                    <div class="importance-bar" style="width: {{ importance * 100 }}%"></div>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    
+                    <div class="student-summary">
+                        <h3>📝 Analyzed Profile</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <span>Study intensity</span>
+                                {{ result.student_data.study_hours }} hrs/day
+                            </div>
+                            <div class="summary-item">
+                                <span>Attendance</span>
+                                {{ result.student_data.class_attendance }}%
+                            </div>
+                            <div class="summary-item">
+                                <span>Sleep</span>
+                                {{ result.student_data.sleep_quality|title }}
+                            </div>
+                            <div class="summary-item">
+                                <span>Method</span>
+                                {{ result.student_data.study_method|title }}
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
         
-        <a href="/" class="back-btn">← Make Another Prediction</a>
+        <a href="/" class="back-btn">
+            <span class="icon">←</span> Run New Analysis
+        </a>
+        
+        <footer>
+            <p>Predictive analysis generated using CatBoost, Random Forest, and Deep Neural Network Ensemble architectures.</p>
+        </footer>
     </div>
 </body>
-</html>
+</html>
