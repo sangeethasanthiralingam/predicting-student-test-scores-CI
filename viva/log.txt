@@ -1,0 +1,45 @@
+﻿node : d:\BIT\2nd semi\assign\ML\ML
+\CI\viva\build_verified.js:161
+At line:1 char:1
++ node "d:\BIT\2nd semi\assign\ML\M
+L\CI\viva\build_verified.js" 2>&1 
+|  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotS 
+   pecified: (d:\BIT\2nd semi...v  
+  erified.js:161:String) [], Rem   
+ oteException
+    + FullyQualifiedErrorId : Nati 
+   veCommandError
+ 
+], { x: 1.0, y: 2.0, w: 11.3, h: 
+4.0, fontSize: 26, fontFace: 
+FONT_ROMAN, color: COLOR_TEXT, 
+lineSpacing: 38 });
+                                   
+                                   
+           ^
+
+ReferenceError: COLOR_TEXT is not 
+defined
+    at Object.<anonymous> 
+(d:\BIT\2nd semi\assign\ML\ML\CI\vi
+va\build_verified.js:161:82)
+    at Module._compile (node:intern
+al/modules/cjs/loader:1376:14)
+    at Module._extensions..js (node
+:internal/modules/cjs/loader:1435:1
+0)
+    at Module.load (node:internal/m
+odules/cjs/loader:1207:32)
+    at Module._load (node:internal/
+modules/cjs/loader:1023:12)
+    at 
+Function.executeUserEntryPoint [as 
+runMain] (node:internal/modules/run
+_main:135:12)
+    at node:internal/main/run_main_
+module:28:49
+
+Node.js v21.2.0
